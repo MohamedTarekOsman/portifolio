@@ -1,8 +1,8 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import Navbar from "react-bootstrap/Navbar";
 import Nav from "react-bootstrap/Nav";
 import Container from "react-bootstrap/Container";
-import logo from "../Assets/logo.png";
+import logo from "../Assets/logo.svg";
 import Button from "react-bootstrap/Button";
 import { Link } from "react-router-dom";
 import { CgGitFork } from "react-icons/cg";
@@ -10,7 +10,7 @@ import {
   AiOutlineHome,
   AiOutlineFundProjectionScreen,
 } from "react-icons/ai";
-import { FaTools } from 'react-icons/fa';
+import { FaTools } from "react-icons/fa";
 
 import { CgFileDocument } from "react-icons/cg";
 
@@ -18,15 +18,16 @@ function NavBar() {
   const [expand, updateExpanded] = useState(false);
   const [navColour, updateNavbar] = useState(false);
 
-  function scrollHandler() {
-    if (window.scrollY >= 20) {
-      updateNavbar(true);
-    } else {
-      updateNavbar(false);
-    }
-  }
+  useEffect(() => {
+    const scrollHandler = () => {
+      updateNavbar(window.scrollY >= 20);
+    };
 
-  window.addEventListener("scroll", scrollHandler);
+    scrollHandler();
+    window.addEventListener("scroll", scrollHandler, { passive: true });
+
+    return () => window.removeEventListener("scroll", scrollHandler);
+  }, []);
 
   return (
     <Navbar
@@ -36,13 +37,14 @@ function NavBar() {
       className={navColour ? "sticky" : "navbar"}
     >
       <Container>
-        <Navbar.Brand  className="d-flex">
-          <Link to={'/'}>
-              <img src={logo} className="img-fluid logo" alt="brand" />
+        <Navbar.Brand className="d-flex">
+          <Link to={"/"} aria-label="Mohamed Tarek Osman - home">
+            <img src={logo} className="logo" alt="" width="72" height="64" />
           </Link>
         </Navbar.Brand>
         <Navbar.Toggle
           aria-controls="responsive-navbar-nav"
+          aria-label="Toggle navigation"
           onClick={() => {
             updateExpanded(expand ? false : "expanded");
           }}
@@ -55,7 +57,7 @@ function NavBar() {
           <Nav className="ms-auto" defaultActiveKey="#home">
             <Nav.Item>
               <Nav.Link as={Link} to="/" onClick={() => updateExpanded(false)}>
-                <AiOutlineHome style={{ marginBottom: "2px" }} /> Home
+                <AiOutlineHome aria-hidden="true" style={{ marginBottom: "2px" }} /> Home
               </Nav.Link>
             </Nav.Item>
 
@@ -65,7 +67,7 @@ function NavBar() {
                 to="/skills"
                 onClick={() => updateExpanded(false)}
               >
-                <FaTools style={{ marginBottom: "2px" }} /> Skills
+                <FaTools aria-hidden="true" style={{ marginBottom: "2px" }} /> Skills
               </Nav.Link>
             </Nav.Item>
 
@@ -76,6 +78,7 @@ function NavBar() {
                 onClick={() => updateExpanded(false)}
               >
                 <AiOutlineFundProjectionScreen
+                  aria-hidden="true"
                   style={{ marginBottom: "2px" }}
                 />{" "}
                 Projects
@@ -88,25 +91,21 @@ function NavBar() {
                 to="/resume"
                 onClick={() => updateExpanded(false)}
               >
-                <CgFileDocument style={{ marginBottom: "2px" }} /> Resume
+                <CgFileDocument aria-hidden="true" style={{ marginBottom: "2px" }} /> Resume
               </Nav.Link>
             </Nav.Item>
 
-
-
             <div className="fork-btn mx-2">
-            <Link to={'/contact'} style={{textDecoration:"none",color:"white"}}>
               <Button
+                as={Link}
+                to="/contact"
                 className="fork-btn-inner py-2"
+                onClick={() => updateExpanded(false)}
               >
-                
-                <CgGitFork style={{ fontSize: "1.2em" }} />
+                <CgGitFork aria-hidden="true" style={{ fontSize: "1.2em" }} />
                 Contact
-                
               </Button>
-              </Link>
             </div>
-
           </Nav>
         </Navbar.Collapse>
       </Container>

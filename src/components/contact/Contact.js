@@ -1,102 +1,134 @@
-/* eslint-disable jsx-a11y/img-redundant-alt */
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef } from "react";
 import "./Contact.css";
 import co from "../../Assets/contact-img.svg";
 import emailjs from "@emailjs/browser";
 import { MdOutlineDownloadDone } from "react-icons/md";
 
-export default function Contact() {
-  const [buttonText, setButtonText] = useState("Send");
-  const form = useRef();
+const SERVICE_ID = "service_1gbuiin";
+const TEMPLATE_ID = "template_vyzc13j";
+const PUBLIC_KEY = "MbDblTO-jQld3Z5tl";
 
-  const handleClick = () => {
-    setButtonText("Sending...");
-  };
+export default function Contact() {
+  const [status, setStatus] = useState("idle");
+  const form = useRef();
 
   const sendEmail = (e) => {
     e.preventDefault();
+    if (status === "sending") return;
 
-    emailjs
-      .sendForm(
-        "service_1gbuiin",
-        "template_vyzc13j",
-        form.current,
-        "MbDblTO-jQld3Z5tl",
-      )
-      .then(
-        (result) => {
-          setButtonText( <span>
-            Sent <MdOutlineDownloadDone />
-          </span>)
+    setStatus("sending");
 
-          setTimeout(() => {
-            e.target.reset();
-            setButtonText("Send");
-          },2000)
-          
-        },
-        (error) => {
-          console.log(error.text);
-        }
-      );
+    emailjs.sendForm(SERVICE_ID, TEMPLATE_ID, form.current, PUBLIC_KEY).then(
+      () => {
+        setStatus("sent");
+        e.target.reset();
+        setTimeout(() => setStatus("idle"), 4000);
+      },
+      () => {
+        setStatus("error");
+      }
+    );
   };
+
   return (
-    <div className="con_bg "  id="contact">
-      <div className="svg_image mt-5">
-        <img src={co} alt="Contact Image" className="contact_image" />
-      </div>
-      <div className="Content">
-        <h2 className="contact_h2">Get In Touch</h2>
-        <form className="form1" ref={form} onSubmit={sendEmail}>
-          <div className="input_group">
-            <input
-              className="contact_el"
-              type="text"
-              id="firstName"
-              placeholder="First Name"
-              name="firstName"
-            />
-            <input
-              className="contact_el"
-              type="text"
-              id="lastName"
-              placeholder="Last Name"
-              name="lastName"
-            />
+    <section className="contact-section" id="contact">
+      <div className="contact-inner">
+        <div className="contact-aside">
+          <img src={co} alt="" className="contact_image" />
+          <h1 className="contact-heading">
+            Get In <span className="purple">Touch</span>
+          </h1>
+        </div>
+
+        <form className="contact-form" ref={form} onSubmit={sendEmail}>
+          <div className="contact-row">
+            <div className="contact-field">
+              <label htmlFor="firstName">First name</label>
+              <input
+                className="contact-input"
+                type="text"
+                id="firstName"
+                name="firstName"
+                autoComplete="given-name"
+                placeholder="Mohamed"
+                required
+              />
+            </div>
+            <div className="contact-field">
+              <label htmlFor="lastName">Last name</label>
+              <input
+                className="contact-input"
+                type="text"
+                id="lastName"
+                name="lastName"
+                autoComplete="family-name"
+                placeholder="Tarek"
+                required
+              />
+            </div>
           </div>
-          <div className="input_group">
-            <input
-              className="contact_el"
-              type="email"
-              id="email"
-              placeholder="Email Address"
-              name="email"
-            />
-            <input
-              className="contact_el"
-              type="tel"
-              id="phone"
-              placeholder="Phone No"
-              name="phone"
-            />
+
+          <div className="contact-row">
+            <div className="contact-field">
+              <label htmlFor="email">Email</label>
+              <input
+                className="contact-input"
+                type="email"
+                id="email"
+                name="email"
+                autoComplete="email"
+                placeholder="you@example.com"
+                required
+              />
+            </div>
+            <div className="contact-field">
+              <label htmlFor="phone">
+                Phone <span className="contact-optional">(optional)</span>
+              </label>
+              <input
+                className="contact-input"
+                type="tel"
+                id="phone"
+                name="phone"
+                autoComplete="tel"
+                placeholder="+20 100 000 0000"
+              />
+            </div>
           </div>
-          <div>
+
+          <div className="contact-field">
+            <label htmlFor="message">Message</label>
             <textarea
+              className="contact-input contact-textarea"
               id="message"
-              placeholder="Message"
               name="message"
-              className="contact_el textarea_el"
+              rows="5"
+              placeholder="What would you like to talk about?"
+              required
             />
           </div>
+
           <button
             className="contact_submit"
             type="submit"
-            onClick={handleClick}
+            disabled={status === "sending"}
           >
-            {buttonText}
+            {status === "sending" && "Sending..."}
+            {status === "sent" && (
+              <span>
+                Sent <MdOutlineDownloadDone aria-hidden="true" />
+              </span>
+            )}
+            {(status === "idle" || status === "error") && "Send"}
           </button>
+
+          <p className="contact-status" role="status" aria-live="polite">
+            {status === "sent" && "Your message was sent. Thanks for reaching out."}
+            {status === "error" &&
+              "Something went wrong and the message was not sent. Please try again."}
+          </p>
         </form>
       </div>
-    </div>
+    </section>
   );
 }

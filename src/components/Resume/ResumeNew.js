@@ -20,6 +20,7 @@ function ResumeNew() {
   return (
     <div>
       <Container fluid className="resume-section" style={{ overflowX: 'hidden' }}>
+        <h1 className="visually-hidden">Resume</h1>
         <Particle />
         <Row className="justify-content-center" style={{ position: "relative" }}>
           <Button

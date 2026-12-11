@@ -2,10 +2,36 @@ import React from "react";
 import Particles from "react-tsparticles";
 
 function Particle() {
+  // The particles are purely decorative and constantly moving, so skip them
+  // entirely for people who ask their system to reduce motion.
+  const [reduceMotion, setReduceMotion] = React.useState(
+    () =>
+      typeof window !== "undefined" &&
+      typeof window.matchMedia === "function" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  );
+
+  React.useEffect(() => {
+    if (typeof window === "undefined" || !window.matchMedia) return undefined;
+    const query = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const onChange = (event) => setReduceMotion(event.matches);
+    query.addEventListener("change", onChange);
+    return () => query.removeEventListener("change", onChange);
+  }, []);
+
+  if (reduceMotion) return null;
+
   return (
     <Particles
       id="tsparticles"
       params={{
+        // tsparticles v1 logs the background-mask cover colour to the console on
+        // every init (Core/Canvas.js initCover). Leaving the cover colour empty
+        // keeps the mask disabled and stops the console spam.
+        backgroundMask: {
+          enable: false,
+          cover: { color: { value: "" } },
+        },
         particles: {
           number: {
             value: 160,

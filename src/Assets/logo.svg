@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 64" width="72" height="64" role="img" aria-label="MT monogram">
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M8 48V17l12 17 12-17v31" stroke="#ffffff" stroke-width="7" />
+    <path d="M44 17h20" stroke="#c770f0" stroke-width="7" />
+    <path d="M54 17v31" stroke="#c770f0" stroke-width="7" />
+  </g>
+</svg>

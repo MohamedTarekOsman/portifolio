@@ -1,76 +1,50 @@
-<h2 align="center">
-  Portfolio Website - v2.0<br/>
-  <a href="https://soumyajit.vercel.app/" target="_blank">soumyajit.tech</a>
-</h2>
-<div align="center">
-  <img alt="Demo" src="./Images/readme-img1.png" />
-</div>
+# Mohamed Tarek Osman - Portfolio
 
-<br/>
+My personal portfolio site. It has five pages: a home page with an intro and social links, a skills page (tech stack plus a GitHub contribution graph), a projects page with live demos and repo links, a resume page that renders my CV with a download button, and a contact form.
 
-<center>
+**Live site:** https://portifolio-amber-nine-22.vercel.app/
 
-[![forthebadge](https://forthebadge.com/images/badges/built-with-love.svg)](https://forthebadge.com) &nbsp;
-[![forthebadge](https://forthebadge.com/images/badges/made-with-javascript.svg)](https://forthebadge.com) &nbsp;
-[![forthebadge](https://forthebadge.com/images/badges/open-source.svg)](https://forthebadge.com) &nbsp;
-![GitHub Repo stars](https://img.shields.io/github/stars/soumyajit4419/Portfolio?color=red&logo=github&style=for-the-badge) &nbsp;
-![GitHub forks](https://img.shields.io/github/forks/soumyajit4419/Portfolio?color=red&logo=github&style=for-the-badge)
+## Built with
 
-</center>
+- React 17 (Create React App 5)
+- React Router 6
+- Bootstrap 5 with React-Bootstrap
+- react-icons, react-pdf, react-tsparticles, typewriter-effect, @emailjs/browser
 
-<h3 align="center">
-    🔹
-    <a href="https://github.com/soumyajit4419/Portfolio/issues">Report Bug</a> &nbsp; &nbsp;
-    🔹
-    <a href="https://github.com/soumyajit4419/Portfolio/issues">Request Feature</a>
-</h3>
+## Run it locally
 
-## TL;DR
+You need Node.js 16 or newer.
 
-You can fork this repo to modify and make changes of your own. Please give me proper credit by linking back to [Soumyajit4419](https://github.com/soumyajit4419/Portfolio). Thanks!
+```bash
+npm install
+npm start
+```
 
-## Built With
+`npm start` runs the app in development mode at [http://localhost:3000](http://localhost:3000). The page reloads when you edit a file.
 
-My personal portfolio <a href="https://soumyajit.vercel.app/" target="_blank">soumyajit.tech</a> which features some of my github projects as well as my resume and technical skills.<br/>
+```bash
+npm run build
+```
 
-This project was built using these technologies.
+`npm run build` makes an optimised production build in the `build/` folder.
 
-- React.js
-- Node.js
-- Express.js
-- CSS3
-- VsCode
-- Vercel
+## Where things live
 
-## Features
+| Path | What it holds |
+| --- | --- |
+| `src/App.js` | Routes and page layout |
+| `src/components/Home/` | Hero section, typewriter, intro, social links |
+| `src/components/About/` | Skills page: tech stack icons and GitHub calendar |
+| `src/components/Projects/` | Project cards |
+| `src/components/Resume/` | CV viewer and download |
+| `src/components/contact/` | Contact form (EmailJS) |
+| `src/Assets/` | Images and the CV PDF |
+| `public/index.html` | Page metadata, Open Graph and Twitter card tags |
 
-**📖 Multi-Page Layout**
+## Deploy
 
-**🎨 Styled with React-Bootstrap and Css with easy to customize colors**
+The site is deployed on Vercel from the `main` branch. Pushing to `main` publishes it; other branches get preview deployments.
 
-**📱 Fully Responsive**
+## Credit
 
-## Getting Started
-
-Clone down this repository. You will need `node.js` and `git` installed globally on your machine.
-
-## 🛠 Installation and Setup Instructions
-
-1. Installation: `npm install`
-
-2. In the project directory, you can run: `npm start`
-
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
-The page will reload if you make edits.
-
-## Usage Instructions
-
-Open the project folder and Navigate to `/src/components/`. <br/>
-You will find all the components used and you can edit your information accordingly.
-
-### Show your support
-
-Give a ⭐ if you like this website!
-
-<a href="https://www.buymeacoffee.com/soumyajit4419" target="_blank"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-violet.png" alt="Buy Me A Coffee" height= "60px" width= "217px" ></a>
+This site started from the open-source portfolio template by **Soumyajit Behera**: [github.com/soumyajit4419/Portfolio](https://github.com/soumyajit4419/Portfolio). It is MIT licensed and the licence requires keeping this credit. The layout and component structure come from that template; the content, styling changes and fixes here are mine.

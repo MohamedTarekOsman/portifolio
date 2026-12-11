@@ -11,6 +11,7 @@ import {
 } from "react-icons/si";
 import { IoLogoHtml5, IoLogoCss3, IoLogoJavascript } from "react-icons/io";
 import { FaBootstrap, FaReact } from "react-icons/fa";
+import Reveal from "../Reveal";
 
 const skills = [
   { name: "HTML5", Icon: IoLogoHtml5 },
@@ -37,10 +38,12 @@ function Techstack() {
       aria-label="Technical skills"
       style={{ justifyContent: "center", paddingBottom: "50px" }}
     >
-      {skills.map(({ name, Icon }) => (
+      {skills.map(({ name, Icon }, index) => (
         <Col key={name} xs={4} md={2} className="tech-icons" role="listitem">
-          <Icon className="tech-icon" aria-hidden="true" />
-          <span className="tech-label">{name}</span>
+          <Reveal className="tech-inner" delay={(index % 6) * 55}>
+            <Icon className="tech-icon" aria-hidden="true" />
+            <span className="tech-label">{name}</span>
+          </Reveal>
         </Col>
       ))}
     </Row>

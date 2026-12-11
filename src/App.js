@@ -6,46 +6,72 @@ import About from "./components/About/About";
 import Projects from "./components/Projects/Projects";
 import Footer from "./components/Footer";
 import Resume from "./components/Resume/ResumeNew";
-import {
-  BrowserRouter as Router,
-  Route,
-  Routes,
-  Navigate
-} from "react-router-dom";
-import ScrollToTop from "./components/ScrollToTop";
+import Contact from "./components/contact/Contact";
+import Particle from "./components/Particle";
 import "./style.css";
 import "./App.css";
 import "bootstrap/dist/css/bootstrap.min.css";
-import Contact from "./components/contact/Contact";
+
+// The site used to be five pages. Those URLs still exist out in the world, so
+// they now scroll to the matching section instead of 404ing.
+const SECTION_FOR_PATH = {
+  "/skills": "skills",
+  "/about": "about",
+  "/project": "projects",
+  "/projects": "projects",
+  "/resume": "resume",
+  "/contact": "contact",
+};
 
 function App() {
-  const [load, upadateLoad] = useState(true);
+  const [load, updateLoad] = useState(true);
 
   useEffect(() => {
     const timer = setTimeout(() => {
-      upadateLoad(false);
+      updateLoad(false);
     }, 1200);
 
     return () => clearTimeout(timer);
   }, []);
 
+  useEffect(() => {
+    if (load) return undefined;
+
+    const path = window.location.pathname.replace(/\/+$/, "") || "/";
+    const hash = window.location.hash.replace("#", "");
+    const target = SECTION_FOR_PATH[path] || hash;
+    if (!target) return undefined;
+
+    const frame = requestAnimationFrame(() => {
+      const element = document.getElementById(target);
+      if (!element) return;
+      element.scrollIntoView({ behavior: "auto", block: "start" });
+      if (SECTION_FOR_PATH[path]) {
+        window.history.replaceState(null, "", `/#${target}`);
+      }
+    });
+
+    return () => cancelAnimationFrame(frame);
+  }, [load]);
+
   return (
-    <Router>
+    <>
       <Preloader load={load} />
       <div className="App" id={load ? "no-scroll" : "scroll"}>
+        <div className="bg-particles" aria-hidden="true">
+          <Particle />
+        </div>
         <Navbar />
-        <ScrollToTop />
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/project" element={<Projects />} />
-          <Route path="/skills" element={<About />} />
-          <Route path="/resume" element={<Resume />} />
-          <Route path="/contact" element={<Contact />} />
-          <Route path="*" element={<Navigate to="/"/>} />
-        </Routes>
+        <main>
+          <Home />
+          <About />
+          <Projects />
+          <Resume />
+          <Contact />
+        </main>
         <Footer />
       </div>
-    </Router>
+    </>
   );
 }
 

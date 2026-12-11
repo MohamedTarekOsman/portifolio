@@ -35,9 +35,9 @@ export default function Contact() {
       <div className="contact-inner">
         <div className="contact-aside">
           <img src={co} alt="" className="contact_image" />
-          <h1 className="contact-heading">
+          <h2 className="contact-heading">
             Get In <span className="purple">Touch</span>
-          </h1>
+          </h2>
         </div>
 
         <form className="contact-form" ref={form} onSubmit={sendEmail}>

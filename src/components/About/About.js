@@ -1,27 +1,26 @@
 import React from "react";
 import { Container } from "react-bootstrap";
-import Particle from "../Particle";
 import Github from "./Github";
 import Techstack from "./Techstack";
-
-
+import Reveal from "../Reveal";
 
 function About() {
   return (
-    <Container fluid className="about-section">
-      <Particle />
-      <Container>
-        
-        <h1 className="project-heading">
-          Professional <strong className="purple">Skillset </strong>
-        </h1>
+    <section id="skills">
+      <Container fluid className="about-section">
+        <Container>
+          <Reveal>
+            <h2 className="project-heading">
+              Professional <strong className="purple">Skillset </strong>
+            </h2>
+          </Reveal>
 
-        <Techstack />
+          <Techstack />
 
-  
-        <Github />
+          <Github />
+        </Container>
       </Container>
-    </Container>
+    </section>
   );
 }
 

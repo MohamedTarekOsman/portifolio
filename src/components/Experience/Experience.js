@@ -1,6 +1,7 @@
 import React from "react";
 import { Container } from "react-bootstrap";
 import Reveal from "../Reveal";
+import { AnimatedSection, AnimItem } from "../SectionAnim";
 
 const experience = [
   {
@@ -52,14 +53,14 @@ const experience = [
 
 function Experience() {
   return (
-    <section id="experience">
+    <AnimatedSection id="experience">
       <Container fluid className="experience-section">
         <Container>
-          <Reveal>
+          <AnimItem className="anim-head" index={0}>
             <h2 className="project-heading">
               My <strong className="purple">Experience</strong>
             </h2>
-          </Reveal>
+          </AnimItem>
 
           <ol className="timeline">
             {experience.map((job, index) => (
@@ -88,7 +89,7 @@ function Experience() {
           </ol>
         </Container>
       </Container>
-    </section>
+    </AnimatedSection>
   );
 }
 

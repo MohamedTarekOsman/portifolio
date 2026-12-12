@@ -1,23 +1,23 @@
 import React from "react";
 import { Container, Row, Col } from "react-bootstrap";
 import myImg from "../../Assets/avatar.png";
-import Reveal from "../Reveal";
+import { AnimatedSection, AnimItem } from "../SectionAnim";
 import { AiFillGithub } from "react-icons/ai";
 import { FaLinkedinIn, FaTelegramPlane, FaWhatsapp } from "react-icons/fa";
 
 function Home2() {
   return (
-    <section id="about">
+    <AnimatedSection id="about">
       <Container fluid className="home-about-section">
         <Container>
           <Row>
             <Col md={8} className="home-about-description">
-              <Reveal>
+              <AnimItem className="anim-head" index={0}>
                 <h2 style={{ fontSize: "2.6em" }}>
                   LET ME <span className="purple"> INTRODUCE </span> MYSELF
                 </h2>
-              </Reveal>
-              <Reveal delay={80}>
+              </AnimItem>
+              <AnimItem index={1}>
                 <p className="home-about-body">
                   I'm a full-stack developer in Cairo, working mostly with the{" "}
                   <b className="purple">MERN stack</b>: React and Next.js on the
@@ -39,10 +39,10 @@ function Home2() {
                   person can pick up. I'm also finishing a master's in computer
                   science at Menoufia University.
                 </p>
-              </Reveal>
+              </AnimItem>
             </Col>
             <Col md={4} className="myAvtar">
-              <Reveal delay={120}>
+              <AnimItem index={2}>
                 <div className="avatar-frame">
                   <img
                     src={myImg}
@@ -50,18 +50,18 @@ function Home2() {
                     alt="Illustrated portrait of Mohamed Tarek"
                   />
                 </div>
-              </Reveal>
+              </AnimItem>
             </Col>
           </Row>
           <Row>
             <Col md={12} className="home-about-social">
-              <Reveal>
+              <AnimItem className="anim-head" index={3}>
                 <h2>FIND ME ON</h2>
                 <p>
                   Feel free to <span className="purple">connect </span>with me
                 </p>
-              </Reveal>
-              <Reveal delay={80}>
+              </AnimItem>
+              <AnimItem index={4}>
                 <ul className="home-about-social-links">
                   <li className="social-icons">
                     <a
@@ -108,12 +108,12 @@ function Home2() {
                     </a>
                   </li>
                 </ul>
-              </Reveal>
+              </AnimItem>
             </Col>
           </Row>
         </Container>
       </Container>
-    </section>
+    </AnimatedSection>
   );
 }
 export default Home2;

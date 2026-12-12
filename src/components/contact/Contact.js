@@ -3,6 +3,7 @@ import "./Contact.css";
 import co from "../../Assets/contact-img.svg";
 import emailjs from "@emailjs/browser";
 import { MdOutlineDownloadDone } from "react-icons/md";
+import { AnimatedSection, AnimItem } from "../SectionAnim";
 
 const SERVICE_ID = "service_1gbuiin";
 const TEMPLATE_ID = "template_vyzc13j";
@@ -31,16 +32,20 @@ export default function Contact() {
   };
 
   return (
-    <section className="contact-section" id="contact">
+    <AnimatedSection className="contact-section" id="contact">
       <div className="contact-inner">
         <div className="contact-aside">
-          <img src={co} alt="" className="contact_image" />
-          <h2 className="contact-heading">
-            Get In <span className="purple">Touch</span>
-          </h2>
+          <AnimItem index={0}>
+            <img src={co} alt="" className="contact_image" />
+          </AnimItem>
+          <AnimItem className="anim-head" index={1}>
+            <h2 className="contact-heading">
+              Get In <span className="purple">Touch</span>
+            </h2>
+          </AnimItem>
         </div>
 
-        <form className="contact-form" ref={form} onSubmit={sendEmail}>
+        <AnimItem as="form" index={2} className="contact-form" ref={form} onSubmit={sendEmail}>
           <div className="contact-row">
             <div className="contact-field">
               <label htmlFor="firstName">First name</label>
@@ -127,8 +132,8 @@ export default function Contact() {
             {status === "error" &&
               "Something went wrong and the message was not sent. Please try again."}
           </p>
-        </form>
+        </AnimItem>
       </div>
-    </section>
+    </AnimatedSection>
   );
 }

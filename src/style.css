@@ -53,6 +53,57 @@ main {
   transform: translate3d(0, 0, 0);
 }
 
+/* --------- */
+/* Section entry: the heading lands first, then the content follows in a */
+/* short stagger. Opacity and transform only, so it stays on the compositor. */
+/* --------- */
+.anim-section .anim-head,
+.anim-section .anim-item {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  transition: opacity 0.5s cubic-bezier(0.22, 0.61, 0.36, 1),
+    transform 0.6s cubic-bezier(0.22, 0.61, 0.36, 1);
+  transition-delay: var(--anim-delay, 0ms);
+}
+
+/* The heading travels a little further and a little slower, so the section
+   reads as arriving rather than drifting in. */
+.anim-section .anim-head {
+  transform: translate3d(0, 34px, 0);
+  transition-duration: 0.58s, 0.72s;
+}
+
+.anim-section.is-in .anim-head,
+.anim-section.is-in .anim-item {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* A thin accent rule draws in under the heading after it has landed. */
+.anim-section .anim-head::after {
+  content: "";
+  display: block;
+  width: 64px;
+  height: 3px;
+  margin: 14px auto 0;
+  border-radius: 3px;
+  background: linear-gradient(
+    90deg,
+    var(--imp-text-color),
+    rgba(199, 112, 240, 0)
+  );
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.72s cubic-bezier(0.22, 0.61, 0.36, 1);
+  transition-delay: calc(var(--anim-delay, 0ms) + 180ms);
+}
+
+.anim-section.is-in .anim-head::after {
+  transform: scaleX(1);
+}
+
+/* Every section heading on this site is centred, so the rule is too. */
+
 button:focus {
   box-shadow: none !important;
 }
@@ -532,12 +583,65 @@ button:focus {
   background-image: var(--section-background-color) !important;
 }
 
-.project-card {
-  padding-top: 50px !important;
-  padding-bottom: 50px !important;
-  padding-left: 25px !important;
-  padding-right: 25px !important;
-  height: auto !important;
+/* Projects sit side by side: three across on desktop, two on tablet, and a
+   horizontal swipe row with snap points on a phone. */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 26px;
+  padding: 40px 0 30px;
+}
+
+.project-cell {
+  display: flex;
+  min-width: 0;
+}
+
+.project-cell > * {
+  width: 100%;
+}
+
+/* Tablet, including a 1024px-wide iPad in landscape: two across. */
+@media (max-width: 1199px) {
+  .projects-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+  }
+}
+
+@media (max-width: 767px) {
+  .projects-grid {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 82%;
+    gap: 16px;
+    padding: 30px 0 16px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(199, 112, 240, 0.6) transparent;
+  }
+
+  .project-cell {
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+
+  .projects-grid::-webkit-scrollbar {
+    height: 6px;
+  }
+
+  .projects-grid::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .projects-grid::-webkit-scrollbar-thumb {
+    background: rgba(199, 112, 240, 0.55);
+    border-radius: 3px;
+  }
 }
 
 .project-card-view {
@@ -1033,9 +1137,19 @@ button:focus {
   }
 
   .reveal,
-  .reveal.is-visible {
+  .reveal.is-visible,
+  .anim-section .anim-head,
+  .anim-section .anim-item,
+  .anim-section.is-in .anim-head,
+  .anim-section.is-in .anim-item {
     opacity: 1 !important;
     transform: none !important;
+    transition: none !important;
+  }
+
+  .anim-section .anim-head::after,
+  .anim-section.is-in .anim-head::after {
+    transform: scaleX(1) !important;
     transition: none !important;
   }
 

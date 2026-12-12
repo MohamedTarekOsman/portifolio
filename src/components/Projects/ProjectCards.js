@@ -1,13 +1,36 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import Card from "react-bootstrap/Card";
 import Button from "react-bootstrap/Button";
 import Tilt from "react-parallax-tilt";
 import { CgWebsite } from "react-icons/cg";
-import { BsGithub } from "react-icons/bs";
 import { useReducedMotion } from "../Reveal";
+
+const NARROW_QUERY = "(max-width: 767px)";
+
+// On phones the cards sit in a horizontal swipe row, so the pointer tilt is
+// off: it would fight the swipe instead of helping.
+function useNarrowScreen() {
+  const [narrow, setNarrow] = useState(
+    () =>
+      typeof window !== "undefined" &&
+      typeof window.matchMedia === "function" &&
+      window.matchMedia(NARROW_QUERY).matches
+  );
+
+  useEffect(() => {
+    if (typeof window === "undefined" || !window.matchMedia) return undefined;
+    const query = window.matchMedia(NARROW_QUERY);
+    const onChange = (event) => setNarrow(event.matches);
+    query.addEventListener("change", onChange);
+    return () => query.removeEventListener("change", onChange);
+  }, []);
+
+  return narrow;
+}
 
 function ProjectCards(props) {
   const reduceMotion = useReducedMotion();
+  const narrow = useNarrowScreen();
 
   const card = (
     <Card className="project-card-view">
@@ -15,28 +38,23 @@ function ProjectCards(props) {
       <Card.Body className="project-card-body">
         <Card.Title>{props.title}</Card.Title>
         <Card.Text className="project-card-text">{props.description}</Card.Text>
-        <div className="project-card-actions">
-          {props.ghLink && (
-            <Button variant="primary" href={props.ghLink} target="_blank">
-              <BsGithub aria-hidden="true" /> &nbsp; Github
-            </Button>
-          )}
-          {props.Github_b && (
-            <Button variant="primary" href={props.Github_b} target="_blank">
-              <BsGithub aria-hidden="true" /> &nbsp; Github
-            </Button>
-          )}
-          {!props.isBlog && props.demoLink && (
-            <Button variant="primary" href={props.demoLink} target="_blank">
+        {props.demoLink && (
+          <div className="project-card-actions">
+            <Button
+              variant="primary"
+              href={props.demoLink}
+              target="_blank"
+              rel="noreferrer"
+            >
               <CgWebsite aria-hidden="true" /> &nbsp; Demo
             </Button>
-          )}
-        </div>
+          </div>
+        )}
       </Card.Body>
     </Card>
   );
 
-  if (reduceMotion) return card;
+  if (reduceMotion || narrow) return card;
 
   return (
     <Tilt
@@ -52,4 +70,5 @@ function ProjectCards(props) {
     </Tilt>
   );
 }
+
 export default ProjectCards;

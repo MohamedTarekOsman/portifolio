@@ -4,7 +4,7 @@ import Button from "react-bootstrap/Button";
 import pdf from "../../Assets/Mohamed-Tarek-Osman-CV.pdf";
 import { AiOutlineDownload } from "react-icons/ai";
 import { Document, Page, pdfjs } from "react-pdf";
-import Reveal from "../Reveal";
+import { AnimatedSection, AnimItem } from "../SectionAnim";
 import "react-pdf/dist/esm/Page/AnnotationLayer.css";
 pdfjs.GlobalWorkerOptions.workerSrc = `//cdnjs.cloudflare.com/ajax/libs/pdf.js/${pdfjs.version}/pdf.worker.min.js`;
 
@@ -20,40 +20,44 @@ function ResumeNew() {
   const scale = width > 786 ? 1.6 : 0.55;
 
   return (
-    <section id="resume">
+    <AnimatedSection id="resume">
       <Container fluid className="resume-section" style={{ overflowX: "hidden" }}>
-        <Reveal>
+        <AnimItem className="anim-head" index={0}>
           <h2 className="project-heading">
             My <strong className="purple">Resume</strong>
           </h2>
-        </Reveal>
+        </AnimItem>
 
-        <Row className="justify-content-center" style={{ position: "relative" }}>
-          <Button
-            variant="primary"
-            href={pdf}
-            target="_blank"
-            rel="noreferrer"
-            style={{ maxWidth: "250px" }}
-          >
-            <AiOutlineDownload aria-hidden="true" />
-            &nbsp;Download CV
-          </Button>
-        </Row>
+        <AnimItem index={1}>
+          <Row className="justify-content-center" style={{ position: "relative" }}>
+            <Button
+              variant="primary"
+              href={pdf}
+              target="_blank"
+              rel="noreferrer"
+              style={{ maxWidth: "250px" }}
+            >
+              <AiOutlineDownload aria-hidden="true" />
+              &nbsp;Download CV
+            </Button>
+          </Row>
+        </AnimItem>
 
-        <Row className="resume d-flex justify-content-center mt-3">
-          <Document
-            file={pdf}
-            className="d-flex flex-column align-items-center"
-            style={{ overflowX: "hidden" }}
-          >
-            <Page pageNumber={1} scale={scale} />
-            <br />
-            <Page pageNumber={2} scale={scale} />
-          </Document>
-        </Row>
+        <AnimItem index={2}>
+          <Row className="resume d-flex justify-content-center mt-3">
+            <Document
+              file={pdf}
+              className="d-flex flex-column align-items-center"
+              style={{ overflowX: "hidden" }}
+            >
+              <Page pageNumber={1} scale={scale} />
+              <br />
+              <Page pageNumber={2} scale={scale} />
+            </Document>
+          </Row>
+        </AnimItem>
       </Container>
-    </section>
+    </AnimatedSection>
   );
 }
 

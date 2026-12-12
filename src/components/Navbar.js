@@ -9,12 +9,13 @@ import {
   AiOutlineHome,
   AiOutlineFundProjectionScreen,
 } from "react-icons/ai";
-import { FaTools } from "react-icons/fa";
+import { FaTools, FaBriefcase } from "react-icons/fa";
 import { CgFileDocument } from "react-icons/cg";
 
 const NAV_ITEMS = [
   { id: "home", label: "Home", Icon: AiOutlineHome },
   { id: "skills", label: "Skills", Icon: FaTools },
+  { id: "experience", label: "Experience", Icon: FaBriefcase },
   { id: "projects", label: "Projects", Icon: AiOutlineFundProjectionScreen },
   { id: "resume", label: "Resume", Icon: CgFileDocument },
 ];

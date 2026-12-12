@@ -12,9 +12,9 @@ import zuwad from "../../Assets/Projects/zuwad.png";
 const projects = [
   {
     imgPath: ecommerce,
-    title: "E-Commerce platform",
+    title: "E-Commerce Platform",
     description:
-      "Complete E-commerce System Have All Features in any Ecommerce System like admin dashboard, shoping cart, online payment, copouns addition, authentication and authorization and many other features.",
+      "A full storefront: registration, cart, wish list, product reviews, coupons and saved addresses, plus admin CRUD for products, categories and brands. Takes cash on delivery and card payment, with order management for both. React, Express and MongoDB.",
     ghLink: "https://github.com/MohamedTarekOsman/e-commerce-front",
     Github_b: "https://github.com/MohamedTarekOsman/E-commerce-back",
     demoLink: "https://e-commerce-front-woad-phi.vercel.app",
@@ -23,28 +23,28 @@ const projects = [
     imgPath: emplyeeMnagement,
     title: "Employee Management System",
     description:
-      "System for Manageing employees and looking for their progress and give them tasks to complete and check for its compleation and many other features.",
+      "A MERN app that manages tasks and workflow between managers and employees, with real-time chat and notifications over WebSockets. Built as my graduation project.",
     demoLink: "https://graduation-project-front-end.vercel.app",
   },
   {
     imgPath: zuwad,
-    title: "Qurran Teacher",
+    title: "Quran Teacher",
     description:
-      "Game System for learning children Quraan with an instersting way that make a child like in the game and he must complete level to go to next level and so on.",
+      "A multi-level Quran learning game for children, split into sections, levels and four stages per level, with audio playback, word-arrangement puzzles and voice recording they can review and download. React, Node.js and MongoDB.",
     demoLink: "https://zuwad.vercel.app",
   },
   {
     imgPath: seff,
     title: "E-Learning Platform",
     description:
-      "E-learning Platform has now more than 30k users participated in that have many features like authentication and authentication, profile for each student with courses and progress, cv builder, certificate builder template and many other features.",
+      "Features for the SEFF Academy platform, now used by more than 30,000 people: JWT authentication and authorization, password reset, certification management, a CV builder, an articles section, and CRUD for users, jobs, articles and quizzes. React, Express and MongoDB.",
     demoLink: "https://sefacademy.com",
   },
   {
     imgPath: portfolio,
     title: "Portfolio",
     description:
-      "Impressive portfolio with dark theme built with modern react like liberaries like react-bootstrap, react-icons, react-github-calenders, react-pdf .",
+      "This site: one page with scroll animation, a dark theme, a live CV viewer and a contact form, built with React, React-Bootstrap and react-pdf.",
     ghLink: "https://github.com/MohamedTarekOsman/portifolio",
     demoLink: "https://portifolio-amber-nine-22.vercel.app",
   },
@@ -52,7 +52,7 @@ const projects = [
     imgPath: movie,
     title: "Movies App",
     description:
-      "Movies App that show list of movies with detailfor each movie, pagination and search features.",
+      "A movie browser with a detail page for each film, plus search and pagination.",
     ghLink: "https://github.com/MohamedTarekOsman/Movie_app",
     demoLink: "https://mohamedtarekosman.github.io/Movie_app",
   },

@@ -19,33 +19,25 @@ function Home2() {
               </Reveal>
               <Reveal delay={80}>
                 <p className="home-about-body">
-                  I fell in love with programming and I have at least learnt
-                  something, I think… 🤷‍♂️
-                  <br />
-                  <br />I am fluent in classics like
-                  <i>
-                    <b className="purple"> Javascript and python. </b>
-                  </i>
+                  I'm a full-stack developer in Cairo, working mostly with the{" "}
+                  <b className="purple">MERN stack</b>: React and Next.js on the
+                  front end, Node.js, Express and NestJS on the back end,
+                  MongoDB and PostgreSQL for data.
                   <br />
                   <br />
-                  My field of Interest's are building new &nbsp;
-                  <i>
-                    <b className="purple">Web Technologies and Products </b>
-                  </i>
+                  Right now I build and maintain{" "}
+                  <b className="purple">DerPrinter</b> at Soft Forte, an online
+                  printing platform with Google authentication, Braintree
+                  payments and an admin dashboard for orders and staff. Before
+                  that I worked on image-recognition features for an OMR exam
+                  platform, an e-learning product now used by more than 30,000
+                  people, and I taught JavaScript and Python to new developers.
                   <br />
                   <br />
-                  Whenever possible, I also apply my passion for developing
-                  products with <b className="purple">Node.js</b> and
-                  <i>
-                    <b className="purple">
-                      {" "}
-                      Modern Javascript Library and Frameworks
-                    </b>
-                  </i>
-                  &nbsp; like
-                  <i>
-                    <b className="purple"> React.js and Next.js</b>
-                  </i>
+                  I care about{" "}
+                  <b className="purple">clean architecture</b> and code the next
+                  person can pick up. I'm also finishing a master's in computer
+                  science at Menoufia University.
                 </p>
               </Reveal>
             </Col>

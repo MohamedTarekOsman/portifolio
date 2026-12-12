@@ -45,6 +45,8 @@ npm run build
 
 The site is deployed on Vercel from the `main` branch. Pushing to `main` publishes it; other branches get preview deployments.
 
+It builds on Node.js 22.x. The project was pinned to the retired Node.js 20.x runtime until December 2026, which made every build fail seconds after cloning.
+
 ## Credit
 
 This site started from the open-source portfolio template by **Soumyajit Behera**: [github.com/soumyajit4419/Portfolio](https://github.com/soumyajit4419/Portfolio). It is MIT licensed and the licence requires keeping this credit. The layout and component structure come from that template; the content, styling changes and fixes here are mine.

@@ -24,7 +24,6 @@ const projects = [
     title: "Employee Management System",
     description:
       "A MERN app that manages tasks and workflow between managers and employees, with real-time chat and notifications over WebSockets. Built as my graduation project.",
-    demoLink: "https://graduation-project-front-end.vercel.app",
   },
   {
     imgPath: zuwad,

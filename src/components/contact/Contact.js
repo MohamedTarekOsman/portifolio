@@ -1,34 +1,50 @@
 import React, { useState, useRef } from "react";
 import "./Contact.css";
 import co from "../../Assets/contact-img.svg";
-import emailjs from "@emailjs/browser";
 import { MdOutlineDownloadDone } from "react-icons/md";
 import { AnimatedSection, AnimItem } from "../SectionAnim";
-
-const SERVICE_ID = "service_1gbuiin";
-const TEMPLATE_ID = "template_vyzc13j";
-const PUBLIC_KEY = "MbDblTO-jQld3Z5tl";
 
 export default function Contact() {
   const [status, setStatus] = useState("idle");
   const form = useRef();
 
-  const sendEmail = (e) => {
+  const sendEmail = async (e) => {
     e.preventDefault();
     if (status === "sending") return;
 
     setStatus("sending");
 
-    emailjs.sendForm(SERVICE_ID, TEMPLATE_ID, form.current, PUBLIC_KEY).then(
-      () => {
+    const data = new FormData(form.current);
+
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          firstName: data.get("firstName"),
+          lastName: data.get("lastName"),
+          email: data.get("email"),
+          phone: data.get("phone"),
+          message: data.get("message"),
+          botcheck: data.get("botcheck"),
+        }),
+      });
+
+      const result = await res.json().catch(() => ({}));
+
+      if (res.ok && result.ok) {
         setStatus("sent");
-        e.target.reset();
-        setTimeout(() => setStatus("idle"), 4000);
-      },
-      () => {
+        form.current.reset();
+        setTimeout(() => setStatus("idle"), 6000);
+      } else {
         setStatus("error");
       }
-    );
+    } catch {
+      setStatus("error");
+    }
   };
 
   return (
@@ -46,6 +62,15 @@ export default function Contact() {
         </div>
 
         <AnimItem as="form" index={2} className="contact-form" ref={form} onSubmit={sendEmail}>
+          <input
+            type="checkbox"
+            name="botcheck"
+            tabIndex={-1}
+            autoComplete="off"
+            aria-hidden="true"
+            style={{ position: "absolute", left: "-9999px", opacity: 0 }}
+          />
+
           <div className="contact-row">
             <div className="contact-field">
               <label htmlFor="firstName">First name</label>

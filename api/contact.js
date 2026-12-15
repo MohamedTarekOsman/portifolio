@@ -5,6 +5,7 @@
 //   CONTACT_TO          where the portfolio form delivers (defaults to GMAIL_USER)
 //   MAIL_API_TOKEN      bearer token for backend callers; unset means token mode is closed
 // Tokens rotate: regenerate the vault entry, refill MAIL_API_TOKEN, redeploy, then update the caller.
+// Token callers send "Authorization: Bearer <token>"; a bare token is accepted too. No Origin needed.
 const crypto = require("crypto");
 const nodemailer = require("nodemailer");
 

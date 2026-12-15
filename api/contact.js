@@ -1,3 +1,9 @@
+// Contact endpoint for the portfolio site and, with a bearer token, for the
+// e-commerce backend. Environment variables it needs on Vercel:
+//   GMAIL_USER          the Gmail address that sends (mt469063@gmail.com)
+//   GMAIL_APP_PASSWORD  a Google App password for that account, never the login password
+//   CONTACT_TO          where the portfolio form delivers (defaults to GMAIL_USER)
+//   MAIL_API_TOKEN      bearer token for backend callers; unset means token mode is closed
 const crypto = require("crypto");
 const nodemailer = require("nodemailer");
 

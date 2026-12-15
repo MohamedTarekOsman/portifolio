@@ -84,10 +84,16 @@ function readBody(req) {
 const str = (v, max) => (typeof v === "string" ? v.trim().slice(0, max) : "");
 const isEmail = (v) => typeof v === "string" && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
 
+function presentedToken(header) {
+  if (typeof header !== "string") return "";
+  const raw = header.trim();
+  if (!raw) return "";
+  const bearer = /^Bearer\s+(.+)$/i.exec(raw);
+  return (bearer ? bearer[1] : raw).trim();
+}
+
 function tokenMatches(header, expected) {
-  const given = typeof header === "string" && header.startsWith("Bearer ")
-    ? header.slice(7).trim()
-    : "";
+  const given = presentedToken(header);
   if (!given || !expected) return false;
   const a = Buffer.from(given);
   const b = Buffer.from(expected);
@@ -130,7 +136,17 @@ module.exports = async function handler(req, res) {
     }
   } else {
     if (!origin || !SITE_ORIGINS.includes(origin)) {
-      json(res, 403, { ok: false, error: "not allowed" });
+      const sentHeader = typeof req.headers.authorization === "string" && req.headers.authorization.trim() !== "";
+      json(res, 403, {
+        ok: false,
+        error: "not allowed",
+        auth: !process.env.MAIL_API_TOKEN
+          ? "token_not_configured"
+          : sentHeader
+            ? "token_mismatch"
+            : "no_authorization",
+        origin: origin ? "not_allowed" : "missing",
+      });
       return;
     }
     if (rateLimited(ip, RATE.perIpAnon)) {

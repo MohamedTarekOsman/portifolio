@@ -4,6 +4,7 @@
 //   GMAIL_APP_PASSWORD  a Google App password for that account, never the login password
 //   CONTACT_TO          where the portfolio form delivers (defaults to GMAIL_USER)
 //   MAIL_API_TOKEN      bearer token for backend callers; unset means token mode is closed
+// Tokens rotate: regenerate the vault entry, refill MAIL_API_TOKEN, redeploy, then update the caller.
 const crypto = require("crypto");
 const nodemailer = require("nodemailer");
 

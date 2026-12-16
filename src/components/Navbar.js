@@ -42,6 +42,13 @@ function NavBar() {
           current = id;
         }
       });
+      // The last section is often taller than the space left below it, so the
+      // page can never scroll its top past the offset. At the bottom of the
+      // page the last section is the one being read, whatever its top says.
+      const atBottom =
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 2;
+      if (atBottom) current = "contact";
       setActiveSection(current);
     };
 
@@ -59,6 +66,18 @@ function NavBar() {
       if (frame) window.cancelAnimationFrame(frame);
     };
   }, []);
+
+  // A plain anchor on purpose. react-bootstrap's Nav.Link also marks a link
+  // active from the URL hash, so after a click the section you clicked stayed
+  // highlighted next to the section you had scrolled to.
+  const goTo = (event, id) => {
+    event.preventDefault();
+    updateExpanded(false);
+    const section = document.getElementById(id);
+    if (!section) return;
+    section.scrollIntoView({ block: "start" });
+    window.history.replaceState(null, "", `#${id}`);
+  };
 
   return (
     <Navbar
@@ -88,15 +107,17 @@ function NavBar() {
           <Nav className="ms-auto">
             {NAV_ITEMS.map(({ id, label, Icon }) => (
               <Nav.Item key={id}>
-                <Nav.Link
+                <a
                   href={`#${id}`}
-                  className={activeSection === id ? "active" : undefined}
+                  className={
+                    activeSection === id ? "nav-link active" : "nav-link"
+                  }
                   aria-current={activeSection === id ? "true" : undefined}
-                  onClick={() => updateExpanded(false)}
+                  onClick={(event) => goTo(event, id)}
                 >
                   <Icon aria-hidden="true" style={{ marginBottom: "2px" }} />{" "}
                   {label}
-                </Nav.Link>
+                </a>
               </Nav.Item>
             ))}
 
@@ -109,7 +130,7 @@ function NavBar() {
                     ? "fork-btn-inner py-2 active"
                     : "fork-btn-inner py-2"
                 }
-                onClick={() => updateExpanded(false)}
+                onClick={(event) => goTo(event, "contact")}
               >
                 <CgGitFork aria-hidden="true" style={{ fontSize: "1.2em" }} />
                 Contact

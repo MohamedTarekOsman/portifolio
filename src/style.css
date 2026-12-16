@@ -14,6 +14,15 @@ html {
   );
 
   --imp-text-color: #c770f0;
+
+  /* Motion tokens: every interaction uses one of these three durations and one
+     of these two easings, so hovers, entrances and the navbar all move on the
+     same clock instead of each element picking its own number. */
+  --motion-fast: 150ms;
+  --motion-base: 300ms;
+  --motion-slow: 600ms;
+  --ease-out: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-soft: cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .purple {
@@ -45,7 +54,8 @@ main {
 .reveal {
   opacity: 0;
   transform: translate3d(0, 18px, 0);
-  transition: opacity 0.55s ease-out, transform 0.55s ease-out;
+  transition: opacity var(--motion-slow) var(--ease-out),
+    transform var(--motion-slow) var(--ease-out);
 }
 
 .reveal.is-visible {
@@ -61,8 +71,8 @@ main {
 .anim-section .anim-item {
   opacity: 0;
   transform: translate3d(0, 22px, 0);
-  transition: opacity 0.5s cubic-bezier(0.22, 0.61, 0.36, 1),
-    transform 0.6s cubic-bezier(0.22, 0.61, 0.36, 1);
+  transition: opacity var(--motion-slow) var(--ease-out),
+    transform var(--motion-slow) var(--ease-out);
   transition-delay: var(--anim-delay, 0ms);
 }
 
@@ -70,7 +80,6 @@ main {
    reads as arriving rather than drifting in. */
 .anim-section .anim-head {
   transform: translate3d(0, 34px, 0);
-  transition-duration: 0.58s, 0.72s;
 }
 
 .anim-section.is-in .anim-head,
@@ -94,7 +103,7 @@ main {
   );
   transform: scaleX(0);
   transform-origin: center;
-  transition: transform 0.72s cubic-bezier(0.22, 0.61, 0.36, 1);
+  transition: transform var(--motion-slow) var(--ease-out);
   transition-delay: calc(var(--anim-delay, 0ms) + 180ms);
 }
 
@@ -163,14 +172,16 @@ button:focus {
 /* --------- */
 .sticky {
   background-color: #1b1a2ea9 !important;
-  transition: all 0.3s ease-out 0s !important;
+  transition: background-color var(--motion-base) var(--ease-soft),
+    box-shadow var(--motion-base) var(--ease-soft) !important;
   box-shadow: 0px 10px 10px 0px rgba(9, 5, 29, 0.171) !important;
   backdrop-filter: blur(15px) !important;
 }
 
 .navbar {
   position: fixed !important;
-  transition: all 0.3s ease-out 0s !important;
+  transition: background-color var(--motion-base) var(--ease-soft),
+    padding var(--motion-base) var(--ease-soft) !important;
   padding: 0.3rem 2rem !important;
   font-size: 1.2rem !important;
 }
@@ -200,8 +211,7 @@ button:focus {
 
 .navbar-toggler span:nth-child(1),
 .navbar-toggler span:nth-child(3) {
-  transition: transform 0.35s ease-in-out !important;
-  transition: transform 0.35s ease-in-out !important;
+  transition: transform var(--motion-base) var(--ease-out) !important;
 }
 
 .navbar-toggler:not(.collapsed) span:nth-child(1) {
@@ -269,7 +279,7 @@ button:focus {
 
 .navbar-nav .nav-item a {
   font-weight: 400;
-  transition: all 0.3s ease-out 0s;
+  transition: color var(--motion-base) var(--ease-soft);
   position: relative;
   z-index: 1;
 }
@@ -285,7 +295,7 @@ button:focus {
   bottom: 1px;
   left: 0;
   z-index: -1;
-  transition: all 0.3s ease-out 0s;
+  transition: width var(--motion-base) var(--ease-soft);
 }
 
 .navbar-nav .nav-item a:hover::after,
@@ -416,7 +426,7 @@ button:focus {
 /* Portrait: the source image has a near-black background, so it is masked to
    a circle with an accent ring instead of sitting on the page as a square. */
 .avatar-frame {
-  width: min(320px, 74vw);
+  width: min(320px, 74vw, 100%);
   aspect-ratio: 1 / 1;
   margin: 0 auto;
   border-radius: 50%;
@@ -495,7 +505,9 @@ button:focus {
   line-height: 2em !important;
   background: rgba(255, 255, 255, 0.972) !important;
   border-radius: 50% !important;
-  transition: 0.5s !important;
+  transition: color var(--motion-base) var(--ease-out),
+    box-shadow var(--motion-base) var(--ease-out),
+    text-shadow var(--motion-base) var(--ease-out) !important;
 }
 
 .home-social-icons::before {
@@ -507,7 +519,8 @@ button:focus {
   height: 100%;
   border-radius: 50%;
   background: #68187a;
-  transition: 0.5s;
+  transition: transform var(--motion-base) var(--ease-out),
+    box-shadow var(--motion-base) var(--ease-out);
   transform: scale(0.9);
   z-index: -1;
 }
@@ -651,7 +664,8 @@ button:focus {
   color: white !important;
   background-color: transparent !important;
   opacity: 0.9 !important;
-  transition: all 0.5s ease 0s !important;
+  transition: box-shadow var(--motion-base) var(--ease-out),
+    opacity var(--motion-base) var(--ease-out) !important;
   height: 100% !important;
 }
 
@@ -703,7 +717,7 @@ button:focus {
   background-color: transparent !important;
   box-shadow: 0 3px 3px 2px rgba(145, 77, 161, 0.459) !important;
   color: white !important;
-  transition: all 0.5s ease 0s !important;
+  transition: box-shadow var(--motion-base) var(--ease-out) !important;
   height: 100% !important;
 }
 
@@ -780,7 +794,9 @@ button:focus {
   border-radius: 5px !important;
   box-shadow: 4px 5px 4px 3px rgba(89, 4, 168, 0.137) !important;
   overflow: hidden !important;
-  transition: all 0.4s ease 0s !important;
+  transition: transform var(--motion-base) var(--ease-out),
+    box-shadow var(--motion-base) var(--ease-out),
+    border-color var(--motion-base) var(--ease-out) !important;
 }
 
 .tech-inner {
@@ -1054,7 +1070,9 @@ button:focus {
   padding: 0.25rem 0.98rem !important;
   border-radius: 5px !important;
   line-height: 1.4 !important;
-  transition: 0.3s ease !important;
+  transition: transform var(--motion-base) var(--ease-out),
+    background-color var(--motion-base) var(--ease-out),
+    border-color var(--motion-base) var(--ease-out) !important;
 }
 
 .like-btn:hover {
@@ -1156,4 +1174,99 @@ button:focus {
   .avatar-frame {
     animation: none !important;
   }
+}
+
+/* --------- */
+/* Touch targets */
+/* --------- */
+/* A finger needs about 44px. These controls were 34-38px tall and the footer
+   icons were 16x19, so the hit area is grown here without moving the visual. */
+.navbar-brand a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 5px 4px;
+  margin: -5px -4px;
+}
+
+.project-card-actions .btn,
+.resume-section .btn,
+.contact_submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+}
+
+.footer-icons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+}
+
+.footer-icons .social-icons {
+  padding: 0;
+  line-height: 1;
+}
+
+.footer-icons .social-icons a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+}
+
+/* --------- */
+/* Resume: the PDF arrives a moment after the section does, so the pages keep
+   their space while it loads instead of the page jumping when it lands. */
+/* --------- */
+.resume-pages {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 100%;
+  gap: 18px;
+}
+
+.resume-skeleton {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  width: 100%;
+}
+
+.resume-skeleton-page {
+  display: block;
+  max-width: 100%;
+  border-radius: 4px;
+  background: linear-gradient(
+    100deg,
+    rgba(255, 255, 255, 0.06) 30%,
+    rgba(199, 112, 240, 0.16) 50%,
+    rgba(255, 255, 255, 0.06) 70%
+  );
+  background-size: 300% 100%;
+  animation: resume-shimmer 1.6s linear infinite;
+}
+
+@keyframes resume-shimmer {
+  0% {
+    background-position: 120% 0;
+  }
+  100% {
+    background-position: -20% 0;
+  }
+}
+
+.resume-error {
+  color: #f3d3ff;
+  text-align: center;
+  padding: 24px 0;
 }

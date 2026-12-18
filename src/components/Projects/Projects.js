@@ -7,11 +7,18 @@ import ecommerce from "../../Assets/Projects/e-commerce.png";
 import emplyeeMnagement from "../../Assets/Projects/emplyeeManagement.png";
 import portfolio from "../../Assets/Projects/portfolio.png";
 import seff from "../../Assets/Projects/seff.png";
-import movie from "../../Assets/Projects/Movie.png";
+import derprinter from "../../Assets/Projects/derprinter.png";
 import zuwad from "../../Assets/Projects/zuwad.png";
 
 // Cards show a Demo button only. A project with no working demo gets no button.
 const projects = [
+  {
+    imgPath: derprinter,
+    title: "DerPrinter",
+    description:
+      "A German online print shop for flyers, folded flyers, business cards and stickers, with live pricing by size and quantity, a print-data check on uploaded artwork, cart and checkout. Part of my work at Soft Forte; React, Express and MongoDB.",
+    demoLink: "https://der.dev.soft-forte.com/",
+  },
   {
     imgPath: ecommerce,
     title: "E-Commerce Platform",
@@ -45,12 +52,6 @@ const projects = [
     description:
       "This site: one page with scroll animation, a dark theme, a live CV viewer and a contact form, built with React, React-Bootstrap and react-pdf.",
     demoLink: "https://portifolio-amber-nine-22.vercel.app",
-  },
-  {
-    imgPath: movie,
-    title: "Movies App",
-    description:
-      "A movie browser with a detail page for each film, plus search and pagination.",
   },
 ];
 

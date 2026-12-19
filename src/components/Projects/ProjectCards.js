@@ -1,8 +1,11 @@
 import React, { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import Card from "react-bootstrap/Card";
 import Button from "react-bootstrap/Button";
+import Modal from "react-bootstrap/Modal";
 import Tilt from "react-parallax-tilt";
 import { CgWebsite } from "react-icons/cg";
+import { FaPlay } from "react-icons/fa";
 import { useReducedMotion } from "../Reveal";
 
 const NARROW_QUERY = "(max-width: 767px)";
@@ -31,6 +34,9 @@ function useNarrowScreen() {
 function ProjectCards(props) {
   const reduceMotion = useReducedMotion();
   const narrow = useNarrowScreen();
+  const [videoOpen, setVideoOpen] = useState(false);
+
+  const closeVideo = () => setVideoOpen(false);
 
   const card = (
     <Card className="project-card-view">
@@ -38,19 +44,63 @@ function ProjectCards(props) {
       <Card.Body className="project-card-body">
         <Card.Title>{props.title}</Card.Title>
         <Card.Text className="project-card-text">{props.description}</Card.Text>
-        {props.demoLink && (
+        {(props.demoLink || props.videoLink) && (
           <div className="project-card-actions">
-            <Button
-              variant="primary"
-              href={props.demoLink}
-              target="_blank"
-              rel="noreferrer"
-            >
-              <CgWebsite aria-hidden="true" /> &nbsp; Demo
-            </Button>
+            {props.demoLink && (
+              <Button
+                variant="primary"
+                href={props.demoLink}
+                target="_blank"
+                rel="noreferrer"
+              >
+                <CgWebsite aria-hidden="true" /> &nbsp; Demo
+              </Button>
+            )}
+            {props.videoLink && (
+              <Button
+                variant="primary"
+                className="project-video-btn"
+                onClick={() => setVideoOpen(true)}
+                aria-label={`Play the ${props.title} demo video`}
+              >
+                <FaPlay aria-hidden="true" /> &nbsp; Demo video
+              </Button>
+            )}
           </div>
         )}
       </Card.Body>
+
+      {/* The player opens over the page, not in a new tab. It is portalled to
+          the body because the card can sit inside the tilt wrapper, whose
+          transform would otherwise trap a fixed-position dialog. */}
+      {videoOpen &&
+        createPortal(
+          <Modal
+            show
+            centered
+            size="xl"
+            onHide={closeVideo}
+            className="project-video-modal"
+            aria-label={`${props.title} demo video`}
+          >
+            <Modal.Header closeButton closeVariant="white">
+              <Modal.Title as="h5">{props.title} - demo video</Modal.Title>
+            </Modal.Header>
+            <Modal.Body>
+              <video
+                className="project-video"
+                src={props.videoLink}
+                controls
+                autoPlay
+                playsInline
+                preload="metadata"
+              >
+                Your browser does not support the video tag.
+              </video>
+            </Modal.Body>
+          </Modal>,
+          document.body
+        )}
     </Card>
   );
 
